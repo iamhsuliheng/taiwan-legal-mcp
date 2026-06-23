@@ -14,19 +14,19 @@ interface Env { PCODE_KV: KVNamespace; MCP_OBJECT: DurableObjectNamespace; }
 interface PcodeData { pcode_map: Record<string, string>; abolished_set: string[]; }
 
 const LAW_ALIASES: Record<string, string> = {
-  "\u6d88\u4fdd\u6cd5":"\u6d88\u8cbb\u8005\u4fdd\u8b77\u6cd5","\u52de\u57fa\u6cd5":"\u52de\u52d5\u57fa\u6e96\u6cd5","\u500b\u8cc7\u6cd5":"\u500b\u4eba\u8cc7\u6599\u4fdd\u8b77\u6cd5",
-  "\u570b\u8ce0\u6cd5":"\u570b\u5bb6\u8ce0\u511f\u6cd5","\u9053\u4ea4\u689d\u4f8b":"\u9053\u8def\u4ea4\u901a\u7ba1\u7406\u8655\u7f70\u689d\u4f8b","\u8b49\u4ea4\u6cd5":"\u8b49\u5238\u4ea4\u6613\u6cd5",
-  "\u516c\u4ea4\u6cd5":"\u516c\u5e73\u4ea4\u6613\u6cd5","\u5f37\u57f7\u6cd5":"\u5f37\u5236\u57f7\u884c\u6cd5","\u5bb6\u4e8b\u6cd5":"\u5bb6\u4e8b\u4e8b\u4ef6\u6cd5",
-  "\u5c11\u4e8b\u6cd5":"\u5c11\u5e74\u4e8b\u4ef6\u8655\u7406\u6cd5","\u793e\u7dad\u6cd5":"\u793e\u6703\u79e9\u5e8f\u7dad\u8b77\u6cd5","\u884c\u7a0b\u6cd5":"\u884c\u653f\u7a0b\u5e8f\u6cd5",
-  "\u6c11\u8a34\u6cd5":"\u6c11\u4e8b\u8a34\u8a1f\u6cd5","\u5211\u8a34\u6cd5":"\u5211\u4e8b\u8a34\u8a1f\u6cd5","\u884c\u8a34\u6cd5":"\u884c\u653f\u8a34\u8a1f\u6cd5",
-  "\u667a\u8ca1\u6cd5":"\u667a\u6167\u8ca1\u7522\u6848\u4ef6\u5be9\u7406\u6cd5","\u7a05\u5fb5\u6cd5":"\u7a05\u6350\u7a3d\u5fb5\u6cd5","\u653f\u63a1\u6cd5":"\u653f\u5e9c\u63a1\u8cfc\u6cd5",
-  "\u907a\u8d08\u7a05\u6cd5":"\u907a\u7522\u53ca\u8d08\u8207\u7a05\u6cd5","\u516c\u5bd3\u689d\u4f8b":"\u516c\u5bd3\u5927\u5ec8\u7ba1\u7406\u689d\u4f8b",
-  "\u5927\u5ec8\u689d\u4f8b":"\u516c\u5bd3\u5927\u5ec8\u7ba1\u7406\u689d\u4f8b","\u71df\u696d\u7a05\u6cd5":"\u52a0\u503c\u578b\u53ca\u975e\u52a0\u503c\u578b\u71df\u696d\u7a05\u6cd5",
-  "\u5211\u6cd5":"\u4e2d\u83ef\u6c11\u570b\u5211\u6cd5",
+  "消保法":"消費者保護法","勞基法":"勞動基準法","個資法":"個人資料保護法",
+  "國賠法":"國家賠償法","道交條例":"道路交通管理處罰條例","證交法":"證券交易法",
+  "公交法":"公平交易法","強執法":"強制執行法","家事法":"家事事件法",
+  "少事法":"少年事件處理法","社維法":"社會秩序維護法","行程法":"行政程序法",
+  "民訴法":"民事訴訟法","刑訴法":"刑事訴訟法","行訴法":"行政訴訟法",
+  "智財法":"智慧財產案件審理法","稅徵法":"稅捐稽徵法","政採法":"政府採購法",
+  "遺贈稅法":"遺產及贈與稅法","公寓條例":"公寓大廈管理條例",
+  "大廈條例":"公寓大廈管理條例","營業稅法":"加值型及非加值型營業稅法",
+  "刑法":"中華民國刑法",
 };
 
-const GARBAGE = ["\u672c\u7db2\u7ad9\u4fc2\u63d0\u4f9b\u6cd5\u898f\u4e4b\u6700\u65b0\u52d5\u614b\u8cc7\u8a0a","\u82e5\u6709\u4efb\u4f55\u6cd5\u5f8b\u4e0a\u7684\u7591\u7fa9","\u8457\u4f5c\u6b0a\u8072\u660e","\u96b1\u79c1\u6b0a\u4fdd\u8b77","\u7db2\u7ad9\u5b89\u5168\u653f\u7b56","\u700f\u89bd\u4eba\u6b21\u7e3d\u8a08"];
-const INVALID_TITLES = ["\u689d\u6587\u5167\u5bb9","\u6cd5\u898f\u5167\u5bb9","\u5168\u570b\u6cd5\u898f\u8cc7\u6599\u5eab","\u6b77\u53f2\u6cd5\u898f"];
+const GARBAGE = ["本網站係提供法規之最新動態資訊","若有任何法律上的疑義","著作權聲明","隱私權保護","網站安全政策","瀏覽人次總計"];
+const INVALID_TITLES = ["條文內容","法規內容","全國法規資料庫","歷史法規"];
 function isGarbage(t: string) { return GARBAGE.some(g => t.includes(g)); }
 function extractTitle(html: string) {
   const m = html.match(/<title[^>]*>([^<]+)<\/title>/i);
@@ -35,11 +35,30 @@ function extractTitle(html: string) {
   return INVALID_TITLES.includes(raw) ? "" : raw;
 }
 
+/** Extract all text content from a div by tracking nesting depth. */
+function extractNestedDivText(html: string, startTag: RegExp): string {
+  const m = startTag.exec(html);
+  if (!m) return "";
+  let i = m.index + m[0].length;
+  let depth = 1;
+  const len = html.length;
+  while (i < len && depth > 0) {
+    if (html[i] === '<') {
+      if (html.substring(i, i + 6) === '</div>') { depth--; i += 6; }
+      else if (html.substring(i, i + 4) === '<div') { depth++; i++; }
+      else { i++; }
+    } else { i++; }
+  }
+  // i is now right after the matching </div>
+  const inner = html.substring(m.index + m[0].length, i - 6);
+  return inner.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+}
+
 function parseArticlesFromHtml(html: string) {
   const articles: {number:string;content:string}[] = [];
   const structure: {title:string;level:number;firstArticle?:string}[] = [];
   const lawName = extractTitle(html);
-  const artNumRe = /\u7b2c\s*(\S+?)\s*\u689d/;
+  const artNumRe = /第\s*(\S+?)\s*條/;
 
   // chapters
   const chRe = /<div[^>]*class="[^"]*h3[^"]*char-(\d)[^"]*"[^>]*>([\s\S]*?)<\/div>/gi;
@@ -52,18 +71,21 @@ function parseArticlesFromHtml(html: string) {
   // articles: div.row > div.col-no + div.col-data
   const rowRe = /<div[^>]*class="[^"]*row[^"]*"[^>]*>([\s\S]*?)<\/div>\s*<\/div>/gi;
   const noRe = /<div[^>]*class="[^"]*col-no[^"]*"[^>]*>([\s\S]*?)<\/div>/i;
-  const dataRe = /<div[^>]*class="[^"]*col-data[^"]*"[^>]*>([\s\S]*?)<\/div>/i;
   let rm; while ((rm=rowRe.exec(html))!==null) {
-    const n=noRe.exec(rm[0]), d=dataRe.exec(rm[0]);
-    if (n&&d) {
-      const nt=n[1].replace(/<[^>]+>/g,"").trim(), ct=d[1].replace(/<[^>]+>/g,"").trim();
-      const nm=artNumRe.exec(nt);
-      if (nm&&ct) {
-        articles.push({number:nm[1],content:ct});
-        for (const c of chs) if (c.pos<rm.index&&!structure.some(s=>s.title===c.title))
-          structure.push({title:c.title,level:c.level,firstArticle:nm[1]});
-      }
-    }
+    const rowContent = rm[0]; // full match including the row div
+    const n = noRe.exec(rowContent);
+    if (!n) continue;
+    const nt = n[1].replace(/<[^>]+>/g,"").trim();
+    const nm = artNumRe.exec(nt);
+    if (!nm) continue;
+
+    // Extract col-data content using nesting-aware extraction
+    const ct = extractNestedDivText(rowContent, /<div[^>]*class="[^"]*col-data[^"]*"[^>]*>/i);
+    if (!ct) continue;
+
+    articles.push({number:nm[1],content:ct});
+    for (const c of chs) if (c.pos<rm.index&&!structure.some(s=>s.title===c.title))
+      structure.push({title:c.title,level:c.level,firstArticle:nm[1]});
   }
 
   // fallback: table
@@ -80,8 +102,13 @@ function parseArticlesFromHtml(html: string) {
 
 function parseSingleArticle(html: string) {
   const lawName = extractTitle(html);
+
+  // Primary: extract from law-article div using nesting-aware approach
+  const ct = extractNestedDivText(html, /<div[^>]*class="[^"]*law-article[^"]*"[^>]*>/i);
+  if (ct && ct.length > 5 && !isGarbage(ct)) return {lawName,content:ct};
+
+  // Fallback: try other selectors
   const sels = [
-    /class="[^"]*law-article[^"]*"[^>]*>([\s\S]*?)<\/div>/i,
     /id="pnlContent"[^>]*>([\s\S]*?)<\/div>/i,
     /class="[^"]*content-law[^"]*"[^>]*>([\s\S]*?)<\/div>/i,
     /<pre[^>]*>([\s\S]*?)<\/pre>/i,
@@ -115,62 +142,62 @@ function resolve(name: string, map: Record<string,string>): string|null {
 function rev(map: Record<string,string>) { const r:Record<string,string>={}; for(const[k,v]of Object.entries(map))r[v]=k; return r; }
 
 export class TaiwanLegalMCP extends McpAgent<Env,{},{}> {
-  server = new McpServer({name:"\u53f0\u7063\u6cd5\u5f8b\u8cc7\u6599\u5eab",version:"1.0.0"});
+  server = new McpServer({name:"台灣法律資料庫",version:"1.1.0"});
 
   async init() {
     this.server.tool("get_pcode",
-      "\u5c07\u6cd5\u898f\u540d\u7a31\u8f49\u63db\u70ba\u5168\u570b\u6cd5\u898f\u8cc7\u6599\u5eab\u7684 pcode \u4ee3\u78bc\u300211,700+ \u90e8\u6cd5\u898f\uff0c\u652f\u63f4\u7e2e\u5beb\u8207\u6a21\u7cca\u6bd4\u5c0d\u3002",
-      {law_name:z.string().describe("\u6cd5\u898f\u540d\u7a31")},
+      "將法規名稱轉換為全國法規資料庫的 pcode 代碼。涵蓋 11,700+ 部法規，支援縮寫與模糊比對。",
+      {law_name:z.string().describe("法規名稱(如「民法」「勞基法」「消保法」)")},
       async ({law_name})=>{
         const d=await loadPcode(this.env.PCODE_KV), p=resolve(law_name,d.pcode_map);
         if(p){const r=rev(d.pcode_map),fn=r[p]||law_name;
-          return{content:[{type:"text"as const,text:JSON.stringify({success:true,law_name:fn,pcode:p,
-            matched_from:law_name!==fn?law_name:undefined,status:new Set(d.abolished_set).has(p)?"\u5df2\u5ee2\u6b62":"\u73fe\u884c\u6cd5\u898f"},null,2)}]};}
+          return{content:[{type:"text" as const,text:JSON.stringify({success:true,law_name:fn,pcode:p,
+            matched_from:law_name!==fn?law_name:undefined,status:new Set(d.abolished_set).has(p)?"已廢止":"現行法規"},null,2)}]};}
         const sug=Object.keys(d.pcode_map).filter(k=>law_name.includes(k)||k.includes(law_name)).slice(0,10);
-        return{content:[{type:"text"as const,text:JSON.stringify({success:false,error:`\u627e\u4e0d\u5230\u300c${law_name}\u300d\u5c0d\u61c9\u7684 pcode`,suggestions:sug},null,2)}]};
+        return{content:[{type:"text" as const,text:JSON.stringify({success:false,error:`找不到「${law_name}」對應的 pcode`,suggestions:sug},null,2)}]};
       });
 
     this.server.tool("search_regulations",
-      "\u4ee5\u95dc\u9375\u5b57\u641c\u5c0b\u6cd5\u898f\u540d\u7a31\uff0811,700+ \u90e8\uff09\u3002",
-      {keyword:z.string().describe("\u641c\u5c0b\u95dc\u9375\u5b57"),offset:z.number().default(0),exclude_abolished:z.boolean().default(false)},
+      "以關鍵字搜尋法規名稱(11,700+ 部),回傳法規名稱與 pcode。",
+      {keyword:z.string().describe("搜尋關鍵字"),offset:z.number().default(0),exclude_abolished:z.boolean().default(false)},
       async ({keyword,offset,exclude_abolished})=>{
-        if(!keyword) return{content:[{type:"text"as const,text:'{"success":false,"error":"\u8acb\u63d0\u4f9b\u95dc\u9375\u5b57"}'}]};
+        if(!keyword) return{content:[{type:"text" as const,text:'{"success":false,"error":"請提供關鍵字"}'}]};
         const d=await loadPcode(this.env.PCODE_KV),ab=new Set(d.abolished_set);
         const ms:{law_name:string;pcode:string;status:string}[]=[];
         for(const[n,p]of Object.entries(d.pcode_map)){if(!n.includes(keyword))continue;
-          const s=ab.has(p)?"\u5df2\u5ee2\u6b62":"\u73fe\u884c\u6cd5\u898f";if(exclude_abolished&&s==="\u5df2\u5ee2\u6b62")continue;ms.push({law_name:n,pcode:p,status:s});}
-        ms.sort((a,b)=>a.status===b.status?a.law_name.localeCompare(b.law_name):a.status==="\u73fe\u884c\u6cd5\u898f"?-1:1);
-        return{content:[{type:"text"as const,text:JSON.stringify({success:true,keyword,total_count:ms.length,offset,
+          const s=ab.has(p)?"已廢止":"現行法規";if(exclude_abolished&&s==="已廢止")continue;ms.push({law_name:n,pcode:p,status:s});}
+        ms.sort((a,b)=>a.status===b.status?a.law_name.localeCompare(b.law_name):a.status==="現行法規"?-1:1);
+        return{content:[{type:"text" as const,text:JSON.stringify({success:true,keyword,total_count:ms.length,offset,
           has_more:offset+50<ms.length,results:ms.slice(offset,offset+50)},null,2)}]};
       });
 
     this.server.tool("query_regulation",
-      "\u67e5\u8a62\u5168\u570b\u6cd5\u898f\u8cc7\u6599\u5eab\u7684\u6cd5\u898f\u689d\u6587\u3002\u53ef\u67e5\u55ae\u4e00\u689d\u6587\u3001\u689d\u865f\u7bc4\u570d\u3001\u6216\u6cd5\u898f\u5168\u6587\u3002",
+      "查詢全國法規資料庫的法規條文。可查單一條文、條號範圍、或法規全文。",
       {law_name:z.string().default(""),pcode:z.string().default(""),article_no:z.string().default(""),from_no:z.string().default(""),to_no:z.string().default("")},
       async ({law_name,pcode,article_no,from_no,to_no})=>{
         const d=await loadPcode(this.env.PCODE_KV),ab=new Set(d.abolished_set);
         if(!pcode&&law_name){const r=resolve(law_name,d.pcode_map);
-          if(!r)return{content:[{type:"text"as const,text:JSON.stringify({success:false,error:`\u627e\u4e0d\u5230\u300c${law_name}\u300d`})}]};pcode=r;}
-        if(!pcode)return{content:[{type:"text"as const,text:'{"success":false,"error":"\u9808\u63d0\u4f9b law_name \u6216 pcode"}'}]};
-        const r=rev(d.pcode_map),rn=r[pcode]||law_name,st=ab.has(pcode)?"\u5df2\u5ee2\u6b62":"\u73fe\u884c\u6cd5\u898f";
+          if(!r)return{content:[{type:"text" as const,text:JSON.stringify({success:false,error:`找不到「${law_name}」`})}]};pcode=r;}
+        if(!pcode)return{content:[{type:"text" as const,text:'{"success":false,"error":"須提供 law_name 或 pcode"}'}]};
+        const r=rev(d.pcode_map),rn=r[pcode]||law_name,st=ab.has(pcode)?"已廢止":"現行法規";
         try{
           if(article_no){
             const u=`https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=${pcode}&flno=${article_no}`;
             const h=await(await fetch(u,{headers:{"User-Agent":"TaiwanLegalMCP/1.0"}})).text();
             const p2=parseSingleArticle(h);
-            if(!p2.content)return{content:[{type:"text"as const,text:JSON.stringify({success:false,error:`${rn} \u7b2c ${article_no} \u689d\u4e0d\u5b58\u5728`,law:{pcode,name:rn,status:st}})}]};
-            return{content:[{type:"text"as const,text:JSON.stringify({success:true,law:{pcode,name:rn,status:st},articles:[{number:article_no,content:p2.content}],source_url:u},null,2)}]};
+            if(!p2.content)return{content:[{type:"text" as const,text:JSON.stringify({success:false,error:`${rn} 第 ${article_no} 條不存在`,law:{pcode,name:rn,status:st}})}]};
+            return{content:[{type:"text" as const,text:JSON.stringify({success:true,law:{pcode,name:rn,status:st},articles:[{number:article_no,content:p2.content}],source_url:u},null,2)}]};
           }else{
             const u=`https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=${pcode}`;
             const h=await(await fetch(u,{headers:{"User-Agent":"TaiwanLegalMCP/1.0"}})).text();
             const p2=parseArticlesFromHtml(h);
             let arts=p2.articles;
-            if(from_no&&to_no){const tk=(n:string)=>{const p=n.replace("\u4e4b","-").split("-");return(parseFloat(p[0])||0)+(p[1]?parseFloat(p[1])/10:0);};
+            if(from_no&&to_no){const tk=(n:string)=>{const p=n.replace("之","-").split("-");return(parseFloat(p[0])||0)+(p[1]?parseFloat(p[1])/10:0);};
               const fk=tk(from_no),tv=tk(to_no);arts=arts.filter(a=>{const k=tk(a.number);return k>=fk&&k<=tv;});}
-            return{content:[{type:"text"as const,text:JSON.stringify({success:true,law:{pcode,name:p2.lawName||rn,status:st},
+            return{content:[{type:"text" as const,text:JSON.stringify({success:true,law:{pcode,name:p2.lawName||rn,status:st},
               articles:arts,structure:p2.structure.length?p2.structure:undefined,source_url:u},null,2)}]};
           }
-        }catch(e:any){return{content:[{type:"text"as const,text:JSON.stringify({success:false,error:`\u9023\u7dda\u5931\u6557\uff1a${e.message}`,law:{pcode,name:rn,status:st}})}]};}
+        }catch(e:any){return{content:[{type:"text" as const,text:JSON.stringify({success:false,error:`連線失敗：${e.message}`,law:{pcode,name:rn,status:st}})}]};}
       });
   }
 }
@@ -182,7 +209,7 @@ export default {
       return env.MCP_OBJECT.get(env.MCP_OBJECT.idFromName("default")).fetch(request);
     }
     if (url.pathname==="/") return new Response(JSON.stringify({
-      name:"\u53f0\u7063\u6cd5\u5f8b\u8cc7\u6599\u5eab MCP Server",version:"1.0.0",
+      name:"台灣法律資料庫 MCP Server",version:"1.1.0",
       tools:["get_pcode","search_regulations","query_regulation"],endpoint:"/mcp",
     }),{headers:{"Content-Type":"application/json"}});
     return new Response("Not Found",{status:404});
