@@ -1,0 +1,16 @@
+name = "taiwan-legal-mcp"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[durable_objects.bindings]]
+name = "MCP_OBJECT"
+class_name = "TaiwanLegalMCP"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["TaiwanLegalMCP"]
+
+[[kv_namespaces]]
+binding = "PCODE_KV"
+id = ""  # wrangler kv namespace create PCODE_KV
